@@ -86,7 +86,7 @@ S1 = """
 
 S2 = """
 <p>The dataset comes from a hydraulic test rig at a research lab, published by Helwig et al. to the <strong>UCI Machine Learning Repository</strong> (2018). It holds <strong>2,205 operating cycles</strong>, each 60 seconds long, recorded under systematically varied component health states. Because fault states were <em>induced deliberately</em>, the labels are trustworthy — the closest public analog to labeled industrial asset data, which is notoriously hard to get.</p>
-<div class="callout"><strong class="tag">Independence note</strong>Public research data; not affiliated with any employer; no proprietary data used. I state this in every portfolio project.</div>
+<div class="callout"><strong class="tag">Maintainer</strong>Gagan Diwakar. This version extends the hydraulic condition-monitoring project using public UCI research data; dataset authors are credited below.</div>
 <h3>Sensor inventory — 17 sensors, 3 sampling rates</h3>
 <table><tr><th>Sensors</th><th>Measures</th><th>Rate</th><th>Samples/cycle</th></tr>
 <tr><td>PS1–PS6</td><td>Pressure (bar)</td><td>100 Hz</td><td>6,000 each</td></tr>
@@ -284,7 +284,7 @@ html = f"""<!DOCTYPE html>
 </div></header>
 <div class="wrap">
 {body}
-<footer>Built with Python, scikit-learn, pandas, matplotlib. Data: Helwig et al., UCI Machine Learning Repository (2018) — public research data; independent portfolio project, no proprietary data used.</footer>
+<footer>Maintained and extended by Gagan Diwakar. Built with Python, scikit-learn, pandas, matplotlib. Dataset: Helwig et al., UCI Machine Learning Repository (2018).</footer>
 </div></body></html>"""
 
 out = os.path.join(ROOT, "PROJECT_GUIDE.html")

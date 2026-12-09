@@ -39,6 +39,17 @@ python scripts/check_artifacts.py
 
 Python 3.12 recommended. `requirements-lock.txt` records the executed Windows/Python 3.12 environment; `requirements.txt` bounds supported dependency families. Full execution takes substantially longer than unit tests because it fits hundreds of models. Notebook cells have a four-hour timeout. Kernels use the invoking Python environment; no separately named kernel installation is needed. The runner regenerates the feature cache from raw files before modeling. Running it again repeats the fixed experiment; do not tune using the final test scores.
 
+## Interactive dashboard
+
+Install the dashboard dependency from the active environment and launch the local app:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+The dashboard reads `reports/metrics.json` and does not retrain models. It provides a component selector, final-test results, cross-validation comparisons, stability subgroups and sensor diagnostics. If model execution is still in progress, it identifies partial results and can be refreshed from the sidebar.
+
 Download: about 73.1 MiB compressed (76,601,704 bytes in this run; UCI labels it 73.1 MB), substantially larger after extraction. Content hashes are recorded in [data_manifest.json](reports/data_manifest.json). There are exactly **43,680 raw values per cycle**: seven 100 Hz channels × 6,000, two 10 Hz channels × 600, and eight 1 Hz channels × 60. Features: 187 statistical descriptors, plus 42 spectral descriptors for PS1–PS6 and EPS1 when enabled.
 
 ## Repository map
@@ -69,4 +80,4 @@ Helwig, N., Pignanelli, E., & Schütze, A. (2015). *Condition monitoring of hydr
 
 Official dataset: https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems
 
-Independent portfolio work; no employer affiliation or proprietary data. Original commit history is retained.
+Maintained and extended by Gagan Diwakar. This version includes the interactive dashboard and local analysis updates. It builds on the [hydraulic-condition-monitoring repository](https://github.com/designmukesh/hydraulic-condition-monitoring); its existing commit history is retained. The dataset remains credited to its UCI authors below.

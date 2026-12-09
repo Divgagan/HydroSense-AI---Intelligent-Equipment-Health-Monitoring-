@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>Hydraulic project guide</title><style>body{max-width:1100px;margin:40px auto;padding:20px;font:16px/1.6 system-ui;color:#18332d}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5f3;padding:16px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #cbd7d3;padding:8px;text-align:left}th{background:#e5efea}img{max-width:100%}h2{margin-top:48px}</style><body><h1>Project guide: evaluating hydraulic condition classifiers</h1>
+<p>Maintained and extended by Gagan Diwakar. This version builds on the <a href="https://github.com/designmukesh/hydraulic-condition-monitoring">hydraulic-condition-monitoring repository</a> and retains its existing commit history.</p>
 <h2>1. What the project measures</h2>
 <p>The task is four separate supervised classifications of the annotated state during a 60-second laboratory cycle. It is not forecasting future failure. Labels are cooler {3,20,100}, valve {73,80,90,100}, pump {0,1,2}, accumulator {90,100,115,130}. Macro-F1 gives each state equal weight; it is not a measured downtime cost.</p>
 <h2>2. Data and features</h2>
@@ -497,6 +498,12 @@ python scripts/build_docs.py
 python scripts/check_artifacts.py
 </code></pre>
 <p>Python 3.12 recommended. <code>requirements-lock.txt</code> records the executed Windows/Python 3.12 environment; <code>requirements.txt</code> bounds supported dependency families. Full execution takes substantially longer than unit tests because it fits hundreds of models. Notebook cells have a four-hour timeout. Kernels use the invoking Python environment; no separately named kernel installation is needed. The runner regenerates the feature cache from raw files before modeling. Running it again repeats the fixed experiment; do not tune using the final test scores.</p>
+<h2>Interactive dashboard</h2>
+<p>Install the dashboard dependency from the active environment and launch the local app:</p>
+<pre><code class="language-bash">python -m pip install -r requirements.txt
+python -m streamlit run app.py
+</code></pre>
+<p>The dashboard reads <code>reports/metrics.json</code> and does not retrain models. It provides a component selector, final-test results, cross-validation comparisons, stability subgroups and sensor diagnostics. If model execution is still in progress, it identifies partial results and can be refreshed from the sidebar.</p>
 <p>The notebooks generate all current figures; old figures with outdated claims were retired. Documentation tables are generated from metrics.json. Unit tests cover known-signal statistics and FFT, malformed/misaligned loading, stable-label validation, fixed-label metrics and reproducible splits. The artifact check independently recomputes metrics, verifies split separation and selection, validates output notebooks and checks required figures. See reports/verification.json for executed checks.</p>
 <h2>8. What remains unproven</h2>
 <ul>

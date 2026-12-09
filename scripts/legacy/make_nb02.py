@@ -16,7 +16,7 @@ C.append(nbf.v4.new_markdown_cell("""# Hydraulic Condition Monitoring — Fault 
 2. *One classifier per component* — components degrade independently, so four separate models (RandomForest vs HistGradientBoosting, best by macro-F1).
 3. *Honest evaluation* — stratified 80/20 split, accuracy + macro-F1 + confusion matrices. No leakage: features are computed per cycle, split is by cycle.
 
-**Independence note:** independent portfolio project on public UCI research data; not affiliated with any employer.
+**Maintainer:** Gagan Diwakar. This version extends the hydraulic condition-monitoring project; the underlying public dataset is credited to its UCI authors.
 """))
 
 C.append(nbf.v4.new_code_cell("""import os, json, time

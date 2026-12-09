@@ -1,5 +1,7 @@
 # Project guide: evaluating hydraulic condition classifiers
 
+Maintained and extended by Gagan Diwakar. This version builds on the [hydraulic-condition-monitoring repository](https://github.com/designmukesh/hydraulic-condition-monitoring) and retains its existing commit history.
+
 ## 1. What the project measures
 
 The task is four separate supervised classifications of the annotated state during a 60-second laboratory cycle. It is not forecasting future failure. Labels are cooler {3,20,100}, valve {73,80,90,100}, pump {0,1,2}, accumulator {90,100,115,130}. Macro-F1 gives each state equal weight; it is not a measured downtime cost.
@@ -141,6 +143,17 @@ python scripts/check_artifacts.py
 ```
 
 Python 3.12 recommended. `requirements-lock.txt` records the executed Windows/Python 3.12 environment; `requirements.txt` bounds supported dependency families. Full execution takes substantially longer than unit tests because it fits hundreds of models. Notebook cells have a four-hour timeout. Kernels use the invoking Python environment; no separately named kernel installation is needed. The runner regenerates the feature cache from raw files before modeling. Running it again repeats the fixed experiment; do not tune using the final test scores.
+
+## Interactive dashboard
+
+Install the dashboard dependency from the active environment and launch the local app:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+The dashboard reads `reports/metrics.json` and does not retrain models. It provides a component selector, final-test results, cross-validation comparisons, stability subgroups and sensor diagnostics. If model execution is still in progress, it identifies partial results and can be refreshed from the sidebar.
 
 The notebooks generate all current figures; old figures with outdated claims were retired. Documentation tables are generated from metrics.json. Unit tests cover known-signal statistics and FFT, malformed/misaligned loading, stable-label validation, fixed-label metrics and reproducible splits. The artifact check independently recomputes metrics, verifies split separation and selection, validates output notebooks and checks required figures. See reports/verification.json for executed checks.
 

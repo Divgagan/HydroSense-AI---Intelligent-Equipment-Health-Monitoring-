@@ -2,8 +2,8 @@
   "seed": 2026,
   "n_cycles": 2205,
   "n_features": 229,
-  "python": "3.12.14",
-  "sklearn": "1.9.1",
+  "python": "3.11.14",
+  "sklearn": "1.9.0",
   "targets": {
     "cooler": {
       "cv": [

@@ -13,7 +13,7 @@ C.append(nbf.v4.new_markdown_cell("""# Hydraulic System Condition Monitoring —
 
 **What this notebook does.** Inspects the UCI hydraulic test-rig dataset (2,205 sixty-second operating cycles, 17 sensors, per-cycle component health labels) to answer: *do the sensor signals actually separate the fault classes?*
 
-**Dataset:** Helwig et al., "Condition monitoring of hydraulic systems", UCI Machine Learning Repository (2018). Independent portfolio project — public research data, not affiliated with any employer.
+**Maintainer:** Gagan Diwakar. This version extends the hydraulic condition-monitoring project using public UCI research data. Dataset authors are cited below.
 """))
 
 C.append(nbf.v4.new_code_cell("""import os
